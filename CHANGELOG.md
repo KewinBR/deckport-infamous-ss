@@ -2,6 +2,21 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [Próximas]
+
+### Planejado para a 1.2.0
+- **Menu do Deckport dentro do menu do jogo** (pedido do Kewin, 2026-12-02; Wonder já é assim e o SMW vai ser). As abas
+  de hoje (Gráficos, Controle, Extras, Conquistas, Sobre) viram entradas do menu Opções e do menu de Pausa do próprio
+  jogo, no visual dele. "Aplicar e reiniciar" e o idioma continuam.
+  - Primeiro passo é investigar: achar no executável onde o jogo monta a lista do menu Opções/Pausa e como ele desenha
+    cada item. Caminho preferido: uma entrada "Deckport" nessa lista, e as páginas abrem com o mesmo desenho das telas
+    de opções do jogo (o menu atual já imita esse visual). Se o menu do jogo não aceitar entrada nova sem reescrever
+    a interface dele, o plano B é o port desenhar a entrada por cima da lista, no lugar exato de um item.
+  - Botão View: o jogo original usa o touchpad, não o View. O View fica como atalho que abre direto as páginas do
+    Deckport (útil no meio de uma cena); decidir com o Kewin se ele prefere o View livre.
+  - Quando entrar: reescrever a regra 8 do `CLAUDE.md` (menu do View), o README e as imagens do menu, e conferir no
+    Deck por print nos dois menus (Opções e Pausa).
+
 ## [1.1.0] - 2026-12-02
 
 ### Adicionado

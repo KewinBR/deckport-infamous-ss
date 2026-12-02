@@ -25,6 +25,8 @@ baixado: o instalador só usa os `.pkg` que você já tem.
 - Cache de shaders: cada shader é compilado uma vez só e guardado.
 - Qualidade automática (ligada, alvo de 30 FPS) e upscaling FSR 3.1 (ligado, Qualidade) no menu do Deckport, aba Gráficos.
 - Pular vídeos (experimental, desligado de fábrica) e Easter Eggs (desligado de fábrica): no menu do Deckport, aba Extras.
+- Conquistas: os 48 troféus do jogo no menu do Deckport (aba Conquistas), lidos dos seus saves, e um aviso no canto de
+  baixo à direita quando você desbloqueia um.
 - Atualização automática: antes de abrir o jogo, o atalho confere se saiu versão nova e atualiza sozinho. Saves,
   shaders e opções nunca são apagados.
 
@@ -98,7 +100,7 @@ nada: é surpresa.
   controle do Deck direto e liga o giroscópio sozinho.
 - **Trackpads:** o esquerdo e o direito viram as duas metades do touchpad do PS4 (clique firme = clique).
 - **Botão Steam:** congela o jogo enquanto o menu da Steam ou o menu rápido estiver aberto, como o botão PS.
-- **Menu do Deckport no botão View**, com abas de gráficos, desempenho, controle e Extras, no estilo do jogo.
+- **Menu do Deckport no botão View**, com abas de gráficos, desempenho, controle, Extras e Conquistas, no estilo do jogo.
 - **Telas de salvar e carregar** refeitas no estilo do jogo, com as letras A e B do Deck.
 - **16:10:** a resolução da tela do Deck (1280x800) e os vídeos cortados para 16:10.
 - **Artes da biblioteca da Steam:** capa, banner, fundo, logo e ícone originais do jogo.
@@ -161,8 +163,8 @@ O primeiro extrai o jogo base; o segundo aplica a atualização 1.07 por cima, n
 ## Jogando
 
 - **Primeira abertura:** a tela de carregamento prepara os shaders (alguns minutos, uma vez só).
-- **Menu do Deckport:** botão **View** (o de dois quadradinhos, à esquerda da tela). Gráficos, desempenho, controle e a
-  aba Extras.
+- **Menu do Deckport:** botão **View** (o de dois quadradinhos, à esquerda da tela). Gráficos, desempenho, controle e as
+  abas Extras e Conquistas.
 - **Botão Steam:** pausa o jogo enquanto o menu da Steam estiver aberto.
 - **Pular vídeos:** ligue em Extras > Pular vídeos (Experimental); durante um vídeo, segure o botão de menu por 1 s.
 
