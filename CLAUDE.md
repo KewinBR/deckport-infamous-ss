@@ -34,12 +34,12 @@ iniciador com atualização automática, README em português e inglês, crédit
    que a instalada, no idioma da pessoa (`notas_novas` no `iniciador.py`); o CHANGELOG é atualizado junto.
 8. **Opção do port = menu do botão View** (decidido pelo Kewin em 2026-10-24, depois que a aba Extras foi parar só
    no menu avançado). O port tem dois menus em `port/gpu/shim/tlg_overlay.cpp`: o do botão View, no estilo do jogo
-   (`Build()`, abas Gráficos, Controle, Extras e Sobre), que é o que a pessoa usa; e o avançado, de desenvolvimento
+   (`Build()`, abas Gráficos, Controle, Extras, Conquistas e Sobre), que é o que a pessoa usa; e o avançado, de desenvolvimento
    (`ExtrasTab()` e vizinhas, aberto por "Menu avançado"). Toda opção nova que a pessoa deve ver entra no menu do
    View (e também no avançado, se fizer sentido). Opção que pede salvar entra em `Snapshot`/`Changed()`, senão o
    menu fecha sem gravar. Antes de dizer que está pronto: abrir o menu do View no Deck (sessão de teste) e mostrar
    print da opção no lugar. Como, sem ninguém no controle: `TLG_PAD_FILE` com a palavra `view` aperta o View,
-   `TLG_MENU_TAB=n` abre o menu na aba n (0 Gráficos, 1 Controle, 2 Extras, 3 Sobre) e
+   `TLG_MENU_TAB=n` abre o menu na aba n (0 Gráficos, 1 Controle, 2 Extras, 3 Conquistas, 4 Sobre) e
    `TLG_SHOT_OVERLAY=1 TLG_SHOT_EVERY_S=1` grava prints com o menu por cima (`*_hud_*.png` em `user/gpu-2`). O
    `xdotool` não chega na janela dentro do gamescope e a captura do X sai preta.
 9. **Nome: Deckport** (Kewin, 2026-11-09; regra geral em `C:\Dev\_docs\ports-steamdeck.md`). O nome do produto em
