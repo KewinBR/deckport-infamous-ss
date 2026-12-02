@@ -1,4 +1,4 @@
-<p align="center"><img src="arte/logo-vertical.png" width="420" alt="inFAMOUS Second Son, Deckport (STEAMDECK VERSION)"></p>
+<p align="center"><img src="https://cdn2.steamgriddb.com/logo/ac3870fcad1cfc367825cda0101eee62.png" width="380" alt="inFAMOUS Second Son"></p>
 
 <p align="center"><b>Português</b> • <a href="README.md">English</a></p>
 
@@ -70,8 +70,8 @@ nada do jogo vem no pacote). O gerador é Python puro, sem dependências: [deck/
 
 ### Tela de abertura
 
-Enquanto os shaders são preparados, uma tela no estilo do jogo, com a arte do Delsin com o Steam Deck, o logo
-com o selo STEAMDECK VERSION pintado como spray, a barra de progresso e o tempo restante.
+Enquanto os shaders são preparados, uma tela no estilo do jogo, com o fundo de PS4 do próprio jogo, o logo
+original pintado como spray, a barra de progresso e o tempo restante.
 
 <p align="center"><img src="docs/img/deck/tela-de-abertura.jpg" width="640" alt="Tela de abertura"></p>
 
@@ -101,7 +101,7 @@ nada: é surpresa.
 - **Menu do Deckport no botão View**, com abas de gráficos, desempenho, controle e Extras, no estilo do jogo.
 - **Telas de salvar e carregar** refeitas no estilo do jogo, com as letras A e B do Deck.
 - **16:10:** a resolução da tela do Deck (1280x800) e os vídeos cortados para 16:10.
-- **Artes da biblioteca da Steam:** capa, banner, fundo, logo e ícone do Deckport.
+- **Artes da biblioteca da Steam:** capa, banner, fundo, logo e ícone originais do jogo.
 
 ## Requisitos
 
@@ -204,7 +204,8 @@ O Deckport é baseado nestes projetos (todos GPL-2.0, como este):
   num programa de linha de comando, com correções para arquivos grandes (fonte em [ferramentas/pkgx](ferramentas/pkgx)).
 - Fontes do instalador: Big Shoulders Stencil (The Big Shoulders Project Authors) e Barlow (Jeremy Tribby), licença
   SIL OFL 1.1.
-- Artes do Delsin com o Steam Deck e do Deck em neon: geradas no Google Flow para este projeto.
+- As artes originais do jogo (logo, capas, fundo e ícone) não ficam neste repositório: o instalador baixa do
+  [SteamGridDB](https://www.steamgriddb.com/game/5246744) na hora de instalar (ou usa as do seu próprio dump).
 
 inFAMOUS e inFAMOUS Second Son são marcas da Sony Interactive Entertainment; o jogo é da Sucker Punch Productions.
 Este é um projeto de fãs, sem relação com elas.

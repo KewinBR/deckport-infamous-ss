@@ -16,6 +16,7 @@ import time
 import tkinter as tk
 from pathlib import Path
 
+import artes_jogo
 import nucleo
 from textos import T, idioma_inicial
 
@@ -69,6 +70,7 @@ class App:
         self.cv = tk.Canvas(self.root, width=W, height=H, highlightthickness=0, bg="black")
         self.cv.pack()
         self.img = {p.stem: tk.PhotoImage(file=str(p)) for p in ASSETS.glob("*.png")}
+        self.carregar_artes()
         # Tamanhos em pixels (negativos no Tk), os mesmos da previa aprovada (1280x800).
         familia = {"tit": (TIT,), "reg": ("Barlow",), "med": ("Barlow Medium",), "bol": ("Barlow", "bold")}
         self.f = {}
@@ -93,19 +95,64 @@ class App:
             self.root.bind(k, lambda e: self.voltar())
         self.mostrar("inicio")
 
+    def carregar_artes(self):
+        """Artes originais do jogo (artes_jogo.py: baixadas do SteamGridDB; o repositorio e publico e nao as leva).
+        O Tk do Deck so muda o tamanho por fator inteiro: logo empilhado
+        1106x832 / 3 = 368x277, logo de uma linha 2200x592 / 9 = 244x66; o fundo vai a 2/3 (zoom 2, reduz 3). Sem arte,
+        sobra o fundo escuro e o nome."""
+        pasta = Path(os.environ["ARTE_JOGO"]) if os.environ.get("ARTE_JOGO") else artes_jogo.PASTA
+        if not DEMO:
+            try:
+                artes_jogo.baixar(pasta)
+            except Exception as e:
+                print("artes:", e, file=sys.stderr)
+        self.arte = {}
+        for nome, arquivo, fator in (("logo", "logo.png", 3), ("logo-linha", "logo-linha.png", 9)):
+            try:
+                self.arte[nome] = tk.PhotoImage(file=str(pasta / arquivo)).subsample(fator)
+            except (tk.TclError, OSError):
+                pass
+        # Fundo de ponta a ponta: 3840x1240 x 2/3 = 2560x827 (cobre os 800 de altura). A conta leva um instante:
+        # o resultado fica em fundo-tela.png pras proximas vezes.
+        cache = pasta / "fundo-tela.png"
+        try:
+            if cache.exists():
+                self.arte["fundo"] = tk.PhotoImage(file=str(cache))
+            else:
+                img = tk.PhotoImage(file=str(pasta / "fundo.png")).zoom(2).subsample(3)
+                self.arte["fundo"] = img
+                try:
+                    img.write(str(cache), format="png")
+                except tk.TclError:
+                    pass
+        except (tk.TclError, OSError):
+            pass
+
     # ---------- desenho ----------
     def limpar(self, fundo: str):
+        """fundo: inicio, passos, instalando ou pronto (a sombra por cima da arte, assets/sombra-*.png)."""
         self.cv.delete("all")
         self.focaveis = []
         self.foco = 0
-        self.cv.create_image(0, 0, image=self.img[fundo], anchor="nw")
+        self.cv.create_rectangle(0, 0, W, H, fill=ESC, width=0)
+        if "fundo" in self.arte:
+            # O Delsin fica a ~55-75% da largura do fundo: deslocado 600 px, ele cai do lado direito da tela e a
+            # cidade fica atras do texto.
+            self.cv.create_image(-600, H // 2, image=self.arte["fundo"], anchor="w")
+        self.cv.create_image(0, 0, image=self.img[f"sombra-{fundo}"], anchor="nw")
+
+    def logo(self, x, y, tipo: str):
+        """O logo original (tipo logo ou logo-linha); sem ele, o nome do jogo no estencil."""
+        if tipo in self.arte:
+            return self.cv.create_image(x, y, image=self.arte[tipo], anchor="nw")
+        return self.texto(x, y, "inFAMOUS SECOND SON", "tit34" if tipo == "logo-linha" else "tit64", AM)
 
     def texto(self, x, y, s, fonte, cor=BR, largura=0, anchor="nw", tag=None):
         return self.cv.create_text(x, y, text=s, font=self.f[fonte], fill=cor, anchor=anchor, width=largura or 0,
                                    tags=tag)
 
     def cabeca(self, passo: int, titulo: str):
-        self.cv.create_image(56, 40, image=self.img["logo-horizontal"], anchor="nw")
+        self.logo(56, 40, "logo-linha")
         x = W - 56
         for i in range(4, 0, -1):
             n = T(f"passo{i}")
@@ -218,10 +265,9 @@ class App:
         self.redesenhar_foco()
 
     def tela_inicio(self):
-        self.limpar("fundo-inicio")
-        lg = self.img["logo-vertical"]
-        self.cv.create_image(64, 70, image=lg, anchor="nw")
-        y = 70 + lg.height() + 26
+        self.limpar("inicio")
+        lg = self.logo(64, 70, "logo")
+        y = self.cv.bbox(lg)[3] + 26
         t = self.texto(70, y, T("inicio_texto"), "reg22", "#cdcbc4", largura=560)
         y = self.cv.bbox(t)[3] + 26
         self.botao(70, y, 300, "instalar", lambda: self.mostrar("jogo"), foco_inicial=True)
@@ -236,7 +282,7 @@ class App:
         self.redesenhar_foco()
 
     def tela_jogo(self):
-        self.limpar("fundo-passos")
+        self.limpar("passos")
         self.cabeca(1, T("jogo_titulo"))
         if not self.pacotes and not DEMO:
             self.pacotes = nucleo.procurar_pkgs()
@@ -294,7 +340,7 @@ class App:
         self.mostrar("local")
 
     def tela_local(self):
-        self.limpar("fundo-passos")
+        self.limpar("passos")
         self.cabeca(2, T("local_titulo"))
         self.texto(56, 318, T("local_texto"), "reg22", "#cdcbc4", largura=900)
         if not self.lugares:
@@ -329,7 +375,7 @@ class App:
         self.atualizar_progresso()
 
     def tela_instalando(self):
-        self.limpar("fundo-instalando")
+        self.limpar("instalando")
         self.cabeca(3, T("instalando_titulo"))
         self.etapas_ids = []
         self.rodape([("B", "cancelar")])
@@ -383,7 +429,7 @@ class App:
         self.root.after(120, self.atualizar_progresso)
 
     def tela_pronto(self):
-        self.limpar("fundo-pronto")
+        self.limpar("pronto")
         self.cabeca(4, T("pronto_titulo"))
         t = self.texto(56, 318, T("pronto_texto"), "reg22", "#cdcbc4", largura=540)
         y = self.cv.bbox(t)[3] + 16
@@ -394,7 +440,7 @@ class App:
         self.rodape([("A", "selecionar"), ("B", "sair")])
 
     def tela_erro(self):
-        self.limpar("fundo-passos")
+        self.limpar("passos")
         self.cabeca(3, T("erro_titulo"))
         self.texto(56, 318, T("erro_texto"), "reg22", "#cdcbc4", largura=800)
         self.texto(56, 420, getattr(self, "erro", ""), "reg19", CI, largura=900)

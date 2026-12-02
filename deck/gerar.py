@@ -52,7 +52,7 @@ def bloco(nome, linhas, ligado=True):
 # Escala e faixas de LOD (lod_pelo_port): O gancho de distância do iss_pc (src/view_hook.h) só instala com a tabela de LOD e as faixas originais
 # no código do jogo; com elas no patch, a qualidade dinâmica, o FSR 3.1 e o resto do menu de LOD ficavam
 # indisponíveis (2026-11-12).
-# Resolução (resolucao_pelo_port): a resolução nativa do iss_pc (src/iss_native_resolution.h, saída 6 = 1280x800)
+# Resolução (resolucao_pelo_port): a resolução nativa do iss_pc (src/iss_native_resolution.h, saída 8 = 1280x800 (era a 6 até a v1.0.9; o upstream criou a 6 e a 7))
 # no lugar dos patches de resolução e de tela virtual, que mexiam nos mesmos trechos; é ela que deixa o FSR 3.1
 # desenhar menor e ampliar pra tela do Deck.
 PORT_LOD = {}
@@ -72,7 +72,7 @@ def patches(o):
     if o.get("resolucao_pelo_port", False) and res in (1200, 1000, 800, 600):
         # Saída 1280x800 (16:10) e a cena na porcentagem dela; interface 1920 de largura com a altura da proporção
         # (1920x1200, como a tela virtual do patch antigo). O FSR 3.1, quando ligado, troca a porcentagem pela dele.
-        PORT_LOD.update(iss_native_output=6, iss_native_percent={1200: 150, 1000: 125, 800: 100, 600: 75}[res],
+        PORT_LOD.update(iss_native_output=8, iss_native_percent={1200: 150, 1000: 125, 800: 100, 600: 75}[res],
                         iss_native_ui_16_9=3, iss_native_hud_edges=0)
         # Legendas: a base sai da altura da tela virtual (1200) mas o texto é desenhado numa projeção de 1080; ver o
         # bloco "Tela virtual" abaixo. Esse trecho a resolução nativa não toca.

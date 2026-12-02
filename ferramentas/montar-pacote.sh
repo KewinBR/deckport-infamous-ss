@@ -12,7 +12,7 @@ pkg=$dist/infamous-ss-deck
 rm -rf "$pkg"; mkdir -p "$pkg/bin"
 scp -q "$vps:steamdeck/iss_pc-pr402-deck/port/dist/infamous-linux-x86_64.tar.gz" "$pkg/port.tar.gz"
 scp -q "$vps:steamdeck/pkgx-src/pkgx/pkgx-static" "$pkg/bin/pkgx"
-cp -r "$raiz/instalador" "$raiz/deck" "$raiz/arte" "$pkg/"
+cp -r "$raiz/instalador" "$raiz/deck" "$pkg/"
 cp "$raiz/rodar.sh" "$raiz/iniciar.sh" "$raiz/iniciador.py" "$raiz/instalar.sh" "$raiz/LICENSE" "$pkg/"
 rm -rf "$pkg/instalador/__pycache__"
 echo "$versao" > "$pkg/VERSAO"

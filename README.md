@@ -1,4 +1,4 @@
-<p align="center"><img src="arte/logo-vertical.png" width="420" alt="inFAMOUS Second Son, Deckport (STEAMDECK VERSION)"></p>
+<p align="center"><img src="https://cdn2.steamgriddb.com/logo/ac3870fcad1cfc367825cda0101eee62.png" width="380" alt="inFAMOUS Second Son"></p>
 
 <p align="center"><a href="README.pt-BR.md">Português</a> • <b>English</b></p>
 
@@ -72,8 +72,8 @@ seconds; nothing from the game ships in the package). The generator is plain Pyt
 
 ### Startup screen
 
-While the shaders are prepared, a screen in the game's style, with the art of Delsin with the Steam Deck, the
-logo with the STEAMDECK VERSION seal painted like spray, the progress bar and the time left.
+While the shaders are prepared, a screen in the game's style, with the game's own PS4 background, the original
+logo painted like spray, the progress bar and the time left.
 
 <p align="center"><img src="docs/img/deck/tela-de-abertura.jpg" width="640" alt="Startup screen"></p>
 
@@ -103,7 +103,7 @@ more: it is a surprise.
 - **Deckport menu on the View button**, with graphics, performance, controls and Extras tabs, in the game's style.
 - **Save and load screens** redone in the game's style, with the Deck's A and B letters.
 - **16:10:** the Deck's screen resolution (1280x800) and videos cropped to 16:10.
-- **Steam library art:** Deckport cover, banner, background, logo and icon.
+- **Steam library art:** the game's original cover, banner, background, logo and icon.
 
 ## Requirements
 
@@ -205,7 +205,8 @@ Deckport is built on these projects (all GPL-2.0, like this one):
 - The `.pkg` extractor (`pkgx`) is the extraction code of [shadPS4](https://github.com/shadps4-emu/shadPS4) 0.6.0 as a
   command line tool, with fixes for large files (source in [ferramentas/pkgx](ferramentas/pkgx)).
 - Installer fonts: Big Shoulders Stencil (The Big Shoulders Project Authors) and Barlow (Jeremy Tribby), SIL OFL 1.1.
-- Art of Delsin with the Steam Deck and of the neon Deck: made with Google Flow for this project.
+- The game's original art (logo, covers, background and icon) is not in this repository: the installer downloads it
+  from [SteamGridDB](https://www.steamgriddb.com/game/5246744) when it installs (or uses your own dump's).
 
 inFAMOUS and inFAMOUS Second Son are trademarks of Sony Interactive Entertainment; the game is by Sucker Punch
 Productions. This is a fan project, not affiliated with them.

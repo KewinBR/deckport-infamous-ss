@@ -1,4 +1,5 @@
-"""Atalho do jogo na biblioteca da Steam (jogo fora da Steam), com as artes do Deckport (logo com o selo STEAMDECK VERSION).
+"""Atalho do jogo na biblioteca da Steam (jogo fora da Steam), com as artes originais do jogo (capa, horizontal, fundo,
+logo e icone, baixadas na hora por artes_jogo.py; o repositorio e publico e nao as leva).
 
 A Steam reescreve o shortcuts.vdf enquanto esta aberta: fecha a Steam (steam -shutdown), grava o atalho e as artes
 (config/grid) e faz copia de seguranca do arquivo antes. No Modo de Jogo a sessao reabre a Steam sozinha; no Modo
@@ -17,7 +18,9 @@ from pathlib import Path
 
 NOME = os.environ.get("ISS_NOME_ATALHO", "inFAMOUS Second Son")
 STEAM = Path.home() / ".local" / "share" / "Steam"
-ARTES = Path(__file__).resolve().parent / "assets" / "steam"
+import artes_jogo
+
+ARTES = artes_jogo.PASTA
 
 
 def ler_vdf(dados: bytes, i: int = 0):
@@ -116,9 +119,38 @@ def gravar_atalho(config: Path, exe: Path, pasta: Path):
     return appid
 
 
+def trocar_artes(jogo: Path | None = None) -> int:
+    """Troca so as imagens (config/grid) do atalho que ja existe, sem gravar o shortcuts.vdf nem fechar a Steam (ela
+    mostra as novas quando reinicia). Pra quem instalou antes das artes originais (v1.1.0). Devolve quantos usuarios."""
+    artes_jogo.baixar(ARTES, jogo)
+    feitos = 0
+    for config in sorted((STEAM / "userdata").glob("*/config")):
+        vdf = config / "shortcuts.vdf"
+        if not vdf.exists():
+            continue
+        try:
+            raiz, _ = ler_vdf(vdf.read_bytes())
+        except Exception:
+            continue
+        for v in raiz.get("shortcuts", {}).values():
+            if v.get("AppName") != NOME or not v.get("appid"):
+                continue
+            appid = struct.unpack("<I", struct.pack("<i", v["appid"]))[0]
+            grid = config / "grid"
+            grid.mkdir(parents=True, exist_ok=True)
+            for arquivo, sufixo in (("capa.png", "p"), ("horizontal.png", ""), ("fundo.png", "_hero"),
+                                    ("logo.png", "_logo"), ("icone.png", "_icon")):
+                if (ARTES / arquivo).exists():
+                    shutil.copyfile(ARTES / arquivo, grid / f"{appid}{sufixo}.png")
+            feitos += 1
+    return feitos
+
+
 def criar_atalho(raiz: Path, port: Path):
     """Um atalho por usuario da Steam no Deck, apontando pro iniciador instalado."""
     exe = Path.home() / ".local" / "share" / "infamous-ss-deck" / "iniciar.sh"
+    # Artes originais do jogo (SteamGridDB; sem internet, as do dump em <raiz>/jogo/sce_sys).
+    artes_jogo.baixar(ARTES, Path(raiz) / "jogo")
     configs = sorted((STEAM / "userdata").glob("*/config"))
     if not configs:
         raise RuntimeError("Steam nao encontrada (~/.local/share/Steam/userdata)")

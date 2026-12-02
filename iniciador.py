@@ -134,10 +134,28 @@ def tela_atualizando(tag: str, url: str, tamanho: int, notas=()) -> bool:
     root.configure(bg="black")
     cv = tk.Canvas(root, width=1280, height=800, highlightthickness=0, bg="black")
     cv.pack()
-    fundo = tk.PhotoImage(file=str(APP / "instalador" / "assets" / "fundo-instalando.png"))
-    logo = tk.PhotoImage(file=str(APP / "instalador" / "assets" / "logo-horizontal-360.png"))
-    cv.create_image(0, 0, image=fundo, anchor="nw")
-    cv.create_image(56, 60, image=logo, anchor="nw")
+    # Arte e logo originais do jogo (instalador/artes_jogo.py; o fundo ja reduzido pelo instalador em fundo-tela.png),
+    # com a sombra do instalador por cima; sem o logo, o nome no estencil.
+    import artes_jogo
+
+    def imagem(arquivo, fator=1):
+        try:
+            img = tk.PhotoImage(file=str(artes_jogo.PASTA / arquivo))
+            return img.subsample(fator) if fator > 1 else img
+        except (tk.TclError, OSError):
+            return None
+
+    cv.create_rectangle(0, 0, 1280, 800, fill="#0C0C0E", width=0)
+    fundo = imagem("fundo-tela.png")
+    if fundo:
+        cv.create_image(-600, 400, image=fundo, anchor="w")
+    sombra = tk.PhotoImage(file=str(APP / "instalador" / "assets" / "sombra-instalando.png"))
+    cv.create_image(0, 0, image=sombra, anchor="nw")
+    logo = imagem("logo-linha.png", 6)
+    if logo:
+        cv.create_image(56, 60, image=logo, anchor="nw")
+    else:
+        cv.create_text(56, 60, text="inFAMOUS SECOND SON", font=("ISS Deck Stencil", -40), fill="#F2B71E", anchor="nw")
     cv.create_text(56, 300, text=T("atualizando"), font=("ISS Deck Stencil", -64), fill="#EBE9E2", anchor="nw")
     cv.create_rectangle(56, 386, 136, 391, fill="#F2B71E", width=0)
     largura = 480 if notas else 760  # com o painel do que mudou, a coluna da esquerda fica estreita

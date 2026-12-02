@@ -4,6 +4,7 @@ animados e as telas de verdade do instalador (capturadas com DEMO=1 PRINTS=... T
     python ferramentas/video_tutorial.py <pasta das telas do instalador> <saida.mp4> [pt|en]
 """
 import math
+import os
 import subprocess
 import sys
 import tempfile
@@ -13,8 +14,17 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 RAIZ = Path(__file__).resolve().parent.parent
 FONTES = RAIZ / "instalador" / "fontes"
-ARTE = RAIZ / "arte"
-STEAM = RAIZ / "instalador" / "assets" / "steam"
+# Artes originais do jogo (instalador/artes_jogo.py baixa; o repositorio e publico e nao as leva). ARTE_JOGO muda a pasta.
+ARTE = Path(os.environ.get("ARTE_JOGO") or Path.home() / ".local" / "share" / "infamous-ss-deck" / "arte-jogo")
+STEAM = ARTE
+
+
+def fundo_jogo():
+    """O fundo original (3840x1240) recortado em 16:9 em volta do Delsin."""
+    img = Image.open(ARTE / "fundo.png").convert("RGB")
+    w = round(img.height * 16 / 9)
+    x = min(max(0, 2500 * img.width // 3840 - w // 2), img.width - w)
+    return img.crop((x, 0, x + w, img.height))
 TELAS = Path(sys.argv[1])
 SAIDA = Path(sys.argv[2])
 L = sys.argv[3] if len(sys.argv) > 3 else "pt"
@@ -105,7 +115,7 @@ def tela_arquivos():
 
 
 def tela_energia(sel=False):
-    img = Image.open(ARTE / "delsin-steamdeck.png").convert("RGB").resize((1280, 720)).crop((0, 0, 1280, 720))
+    img = fundo_jogo().resize((1280, 720)).crop((0, 0, 1280, 720))
     img = img.resize((1280, 800)).filter(ImageFilter.GaussianBlur(14))
     img = Image.blend(img, Image.new("RGB", img.size, (10, 10, 12)), 0.6)
     d = ImageDraw.Draw(img)
@@ -125,7 +135,7 @@ def tela_navegador(sel=False):
     d.rectangle([0, 0, 1280, 70], fill=(225, 228, 233))
     d.rounded_rectangle([120, 16, 1160, 54], 19, fill=(255, 255, 255))
     d.text((150, 25), "github.com/KewinBR/deckport-infamous-ss/releases", font=REG(20), fill=(60, 60, 70))
-    lg = Image.open(ARTE / "logo-horizontal.png").convert("RGBA")
+    lg = Image.open(ARTE / "logo-linha.png").convert("RGBA")
     lg = lg.resize((300, int(lg.height * 300 / lg.width)))
     escuro = Image.new("RGB", (1280, 150), (18, 18, 20))
     escuro.paste(lg, (60, (150 - lg.height) // 2), lg)
@@ -173,7 +183,7 @@ def tela_biblioteca():
 
 
 def tela_carregando():
-    arte = Image.open(ARTE / "delsin-steamdeck.png").convert("RGB")
+    arte = fundo_jogo()
     sc = max(1280 / arte.width, 800 / arte.height)
     arte = arte.resize((int(arte.width * sc), int(arte.height * sc)))
     x = int((arte.width - 1280) * 0.35)
@@ -184,7 +194,7 @@ def tela_carregando():
         tt = max(0.0, (j - 360) / 440)
         od.line([(0, j), (1280, j)], fill=(5, 6, 8, int(215 * tt)))
     img.alpha_composite(ov)
-    lg = Image.open(ARTE / "logo-vertical.png").convert("RGBA")
+    lg = Image.open(ARTE / "logo.png").convert("RGBA")
     lg = lg.resize((420, int(lg.height * 420 / lg.width)))
     img.alpha_composite(lg, (60, 120))
     d = ImageDraw.Draw(img)
@@ -205,7 +215,7 @@ FUNDO = None
 def fundo_geral():
     global FUNDO
     if FUNDO is None:
-        a = Image.open(ARTE / "delsin-steamdeck.png").convert("RGB").resize((W, H))
+        a = fundo_jogo().resize((W, H))
         a = a.filter(ImageFilter.GaussianBlur(30))
         FUNDO = Image.blend(a, Image.new("RGB", (W, H), (8, 9, 11)), 0.82)
     return FUNDO.copy()
@@ -267,7 +277,7 @@ def cena(frames, tela, s, n, passo=None, tit="", sub="", toque=None, toque_em=No
 
 
 def intro(frames, n):
-    lg = Image.open(ARTE / "logo-vertical.png").convert("RGBA")
+    lg = Image.open(ARTE / "logo.png").convert("RGBA")
     lg = lg.resize((560, int(lg.height * 560 / lg.width)))
     for i in range(n):
         img = fundo_geral().convert("RGBA")
@@ -282,7 +292,7 @@ def intro(frames, n):
 
 
 def fim(frames, n):
-    lg = Image.open(ARTE / "logo-vertical.png").convert("RGBA")
+    lg = Image.open(ARTE / "logo.png").convert("RGBA")
     lg = lg.resize((520, int(lg.height * 520 / lg.width)))
     for i in range(n):
         img = fundo_geral().convert("RGBA")

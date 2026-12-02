@@ -1,23 +1,27 @@
 # Deckport: inFAMOUS Second Son
 
-Repositório público (quando o Kewin liberar) do port nativo do inFAMOUS Second Son para Steam Deck: instalador,
+Repositório público (desde 2026-10) do port nativo do inFAMOUS Second Son para Steam Deck: instalador,
 iniciador com atualização automática, README em português e inglês, créditos e aprendizados. O código do port
 (GPL-2.0) fica no ramo `steam-deck-v2-up` do iss_pc na VPS, espelhado em `KewinBR/iss_pc-steamdeck` (ramo
-`steam-deck`, privado até o lançamento); o trabalho de pesquisa e o diário ficam no repo privado
+`steam-deck`, público); o trabalho de pesquisa e o diário ficam no repo privado
 `steam-deck` (`projetos/infamous/`).
 
 ## Regras
 
 1. **Nada do jogo entra aqui.** Nem pkg, eboot, param.sfo, áudio, vídeo, textura, fonte ou texto do jogo, nem a
    tradução PT-BR (privada). O `.gitignore` bloqueia os formatos conhecidos; conferir antes de cada commit.
-2. **Logo:** em todo lugar onde o logo aparece (instalador, tela de abertura do port, artes da Steam, README, página
-   do projeto) vai o logo **inFAMOUS SECOND SON + STEAMDECK VERSION** (`arte/logo-vertical.png`) ou a versão
-   horizontal (`arte/logo-horizontal.png`, SECOND SON numa linha, para espaços pequenos e banners). Nunca o logo
-   original sozinho. Decidido pelo Kewin em 2026-10-23.
+2. **Logo e artes originais do jogo** (Kewin, 2026-11-22; item 18 do `C:\Dev\_docs\ports-steamdeck.md`). Em todo
+   lugar (instalador, iniciador, tela de abertura do port, artes da Steam, README) vão o logo, o nome e as artes
+   originais do jogo. Acabaram o selo STEAMDECK VERSION e as artes com tema de Steam Deck (o Delsin com o Deck, o Deck
+   em neon), trocados na v1.1.0. O repositório é público e **não leva arte de terceiros**: `instalador/artes_jogo.py`
+   baixa do SteamGridDB na hora (jogo 5246744; logo oficial empilhado e de uma linha, capa da caixa sem faixa,
+   horizontal, fundo do Delsin na cidade, emblema), com o dump da pessoa (`sce_sys/icon0.png`, `pic1.png`) como
+   reserva, pra `~/.local/share/infamous-ss-deck/arte-jogo`. A tela de abertura do port usa o `pic1.png` do jogo
+   instalado. O README mostra o logo por link do SteamGridDB. Continua trocado pelo Deck só o que é botão ou controle
+   dentro do jogo (ícones, tela de controles, minigame do spray).
 3. **Estética:** tudo que a pessoa vê segue o jogo e o menu do port: amarelo `#F2B71E`, fundo escuro, estêncil
-   (`ISS Deck Stencil`, instância fixa da Big Shoulders Stencil, OFL) e Barlow (OFL), artes do Delsin com o Deck e do
-   Deck em neon (geradas no Google Flow, coleção "inFAMOUS Steam Deck" do projeto Kewin). Mudança visual: mostrar
-   print ao Kewin antes.
+   (`ISS Deck Stencil`, instância fixa da Big Shoulders Stencil, OFL) e Barlow (OFL), por cima das artes originais
+   (as sombras do instalador saem de `ferramentas/gerar_assets.py`). Mudança visual: mostrar print ao Kewin antes.
 4. **Créditos:** Kewin Lima (port para Steam Deck) aparece no instalador (primeira e última tela) e no README, junto
    dos projetos em que nos baseamos (seção Créditos do README).
 5. **Dois idiomas:** todo texto da pessoa usuária existe em português (Brasil) e inglês (`instalador/textos.py`,
@@ -40,8 +44,8 @@ iniciador com atualização automática, README em português e inglês, crédit
    `xdotool` não chega na janela dentro do gamescope e a captura do X sai preta.
 9. **Nome: Deckport** (Kewin, 2026-11-09; regra geral em `C:\Dev\_docs\ports-steamdeck.md`). O nome do produto em
    tudo que a pessoa vê (instalador, iniciador, menu do port, README, notas de release) é **Deckport**. O iss_pc e o
-   shadPS4 só aparecem nos créditos (aba Sobre, instalador, README). Não muda: o logo com o selo STEAMDECK VERSION
-   (regra 2), o título na Steam ("inFAMOUS Second Son", regra 10 do `steam-deck/CLAUDE.md`) e os nomes internos
+   shadPS4 só aparecem nos créditos (aba Sobre, instalador, README). Não muda: o logo e as artes, que são os originais do
+   jogo (regra 2), o título na Steam ("inFAMOUS Second Son", regra 10 do `steam-deck/CLAUDE.md`) e os nomes internos
    (`~/.config/infamous-ss-deck`, `~/.local/share/infamous-ss-deck`, pacote `infamous-ss-deck-vX.Y.Z.tar.gz`), que
    ficam como estão pra não quebrar as instalações e o iniciador de quem já tem o port.
    Repositório: `KewinBR/deckport-infamous-ss` (renomeado em 2026-11-09; o "ss" separa dos dois primeiros inFAMOUS).
@@ -71,8 +75,7 @@ local `G:\Meu Drive\CLIENTES\_Dev\Steamdeck\infamous\grafites-easter-egg\grafite
 | Pasta | O quê |
 |---|---|
 | `instalador/` | instalador Tk (`instalador.py`, `nucleo.py`, `textos.py`, `steam.py`), `assets/` gerados, `fontes/` OFL |
-| `arte/` | logos e artes fonte |
-| `ferramentas/` | `gerar_assets.py` (assets do instalador a partir de `arte/`), build do pkgx |
+| `ferramentas/` | `gerar_assets.py` (sombras e cartões do instalador), build do pkgx |
 | `docs/` | aprendizados e notas técnicas públicas |
 
 ## Prévias

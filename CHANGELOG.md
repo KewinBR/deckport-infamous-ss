@@ -2,6 +2,22 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.1.0] - 2026-12-02
+
+### Mudado
+- **Logo, capa e artes originais do jogo** em todo lugar (instalador, tela de atualização, tela de abertura do port,
+  biblioteca da Steam, README). Acabaram o selo STEAMDECK VERSION e as artes com o Steam Deck. O repositório é
+  público e não guarda arte de terceiros: o instalador baixa as originais do SteamGridDB na hora (sem internet, usa as
+  do próprio dump), e a tela de abertura usa o fundo de PS4 do jogo instalado. Quem já tem o port ganha as artes novas
+  no atalho da Steam na primeira abertura (a Steam mostra depois de reiniciar).
+- Port atualizado com o iss_pc de HayatoG até 30/11 (merge do `developer`, fadf934): correção da "cidade preta"
+  (o jogo não espera mais pacotes de instalação do PS4), pausa a 60 FPS, tabela de iluminação pela memória de vídeo,
+  correção do upscaler temporal em placas AMD, troféus com aviso e registro, a versão europeia reconhecida pelo
+  próprio port (pelo executável), tempo de GPU no registro e o benchmark com câmera em trilho.
+- O que é do Deck continua: memória unificada ligada (o upstream desligou por causa de placas de 4 GB no Windows),
+  menu do View, clique dos trackpads pela pressão, chacoalhar do Deck, ligações no alto-falante direito, pular vídeo.
+  A saída 1280x800 mudou de número no port (6 para 8); os scripts já gravam a nova.
+
 ## [1.0.9] - 2026-11-12
 
 ### Corrigido

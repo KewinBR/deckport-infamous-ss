@@ -118,9 +118,24 @@ fi
 [[ -f /usr/lib/libtcmalloc_minimal.so.4 ]] && controle+=(LD_PRELOAD=/usr/lib/libtcmalloc_minimal.so.4)
 export TLG_VBLANK_HZ=0 TLG_DRAW_PIPE=0 TLG_GLYPHS=xbox TLG_SUBMIT_DRAWS=256 TLG_REPEAT_BIND=1
 case ${LANG:-}${LC_ALL:-} in pt*) export TLG_UI_LANG=pt_BR ;; *) export TLG_UI_LANG=en_US ;; esac
-# Menu do port e tela de abertura: fontes livres (OFL) e o logo com o selo STEAMDECK VERSION.
+# Artes originais do jogo (item 18 do ports-steamdeck): baixadas uma vez do SteamGridDB pra arte-jogo/ (o repositorio
+# e publico e nao as leva). Na primeira abertura depois disso o atalho da Steam tambem troca as imagens antigas (as com
+# o selo STEAMDECK VERSION), sem mexer no atalho.
+arte_jogo=$HOME/.local/share/infamous-ss-deck/arte-jogo
+if [[ ! -f $HOME/.config/infamous-ss-deck/artes-originais ]]; then
+    python3 - "$app/instalador" "$jogo" <<'PYEOF' && touch "$HOME/.config/infamous-ss-deck/artes-originais"
+import sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+import steam
+print("artes originais no atalho da Steam:", steam.trocar_artes(Path(sys.argv[2])), "usuario(s)")
+PYEOF
+fi
+# Menu do port e tela de abertura: fontes livres (OFL); fundo do proprio jogo (sce_sys/pic1.png, o do PS4) e o logo
+# original.
 export TLG_MENU_FONT=$app/instalador/fontes/Barlow-Medium.ttf TLG_MENU_FONT_BOLD=$app/instalador/fontes/ISSDeckStencil.ttf
-export TLG_LOADING_ART=$app/arte/delsin-steamdeck.png TLG_LOADING_LOGO=$app/arte/logo-vertical.png
+export TLG_LOADING_ART=$jogo/sce_sys/pic1.png TLG_LOADING_LOGO=$arte_jogo/logo.png
+[[ -f $TLG_LOADING_ART ]] || export TLG_LOADING_ART=$arte_jogo/fundo.png
 # Texturas trocadas pelo port: o Deck no lugar do controle do PS4 (minigame do spray e tela de controles).
 export TLG_TEXTURE_REPLACE_DIR=$app/deck/texturas
 # Extras > Easter Eggs (desligado por padrao): so os blocos redesenhados; o resto vem do jogo instalado.
