@@ -6,7 +6,8 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), versões e
 
 ### Adicionado
 - **Aba Conquistas** no menu do botão View: os 48 troféus do próprio jogo, lidos dos seus saves, com os
-  desbloqueados primeiro (e a data) e os que faltam depois.
+  desbloqueados primeiro (e a data) e os que faltam depois. A data é a de quando o port registrou o troféu: os
+  conquistados antes desta versão aparecem com a data da primeira abertura nela.
 - Aviso de conquista no padrão dos ports Deckport: um cartão no canto de baixo à direita, com medalha, "Conquista
   desbloqueada" e o nome do troféu, por 6 segundos.
 
