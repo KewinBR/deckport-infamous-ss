@@ -26,6 +26,8 @@ the installer only uses the `.pkg` files you already have.
 - Shader cache: each shader is compiled only once and kept.
 - Automatic quality (on, 30 FPS target) and FSR 3.1 upscaling (on, Quality) in the Deckport menu, Graphics tab.
 - Skip videos (experimental, off by default) and Easter Eggs (off by default): in the Deckport menu, Extras tab.
+- Achievements: the game's 48 trophies in the Deckport menu (Achievements tab), read from your saves, and a notice
+  in the bottom-right corner when you unlock one.
 - Automatic updates: before starting the game, the shortcut checks for a new version and updates by itself. Saves,
   shaders and settings are never deleted.
 
@@ -100,7 +102,7 @@ more: it is a surprise.
   Deck's controller directly and turns the gyro on by itself.
 - **Trackpads:** the left and right ones become the two halves of the PS4 touchpad (a firm press is a click).
 - **Steam button:** freezes the game while the Steam menu or the quick access menu is open, like the PS button.
-- **Deckport menu on the View button**, with graphics, performance, controls and Extras tabs, in the game's style.
+- **Deckport menu on the View button**, with graphics, performance, controls, Extras and Achievements tabs, in the game's style.
 - **Save and load screens** redone in the game's style, with the Deck's A and B letters.
 - **16:10:** the Deck's screen resolution (1280x800) and videos cropped to 16:10.
 - **Steam library art:** the game's original cover, banner, background, logo and icon.
@@ -163,8 +165,8 @@ The first one extracts the base game; the second applies the 1.07 update over it
 ## Playing
 
 - **First launch:** the loading screen prepares the shaders (a few minutes, only once).
-- **Deckport menu:** the **View** button (two small squares, left of the screen). Graphics, performance, controls and
-  the Extras tab.
+- **Deckport menu:** the **View** button (two small squares, left of the screen). Graphics, performance, controls,
+  Extras and Achievements tabs.
 - **Steam button:** pauses the game while the Steam menu is open.
 - **Skip videos:** turn it on in Extras > Skip videos (Experimental); during a video, hold the menu button for 1 s.
 

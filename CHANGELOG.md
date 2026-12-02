@@ -4,12 +4,19 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), versões e
 
 ## [1.1.0] - 2026-12-02
 
+### Adicionado
+- **Aba Conquistas** no menu do botão View: os 48 troféus do próprio jogo, lidos dos seus saves, com os
+  desbloqueados primeiro (e a data) e os que faltam depois.
+- Aviso de conquista no padrão dos ports Deckport: um cartão no canto de baixo à direita, com medalha, "Conquista
+  desbloqueada" e o nome do troféu, por 6 segundos.
+
 ### Mudado
 - **Logo, capa e artes originais do jogo** em todo lugar (instalador, tela de atualização, tela de abertura do port,
   biblioteca da Steam, README). Acabaram o selo STEAMDECK VERSION e as artes com o Steam Deck. O repositório é
   público e não guarda arte de terceiros: o instalador baixa as originais do SteamGridDB na hora (sem internet, usa as
   do próprio dump), e a tela de abertura usa o fundo de PS4 do jogo instalado. Quem já tem o port ganha as artes novas
-  no atalho da Steam na primeira abertura (a Steam mostra depois de reiniciar).
+  no atalho da Steam na primeira abertura (a Steam mostra depois de reiniciar). Os vídeos tutoriais foram refeitos
+  com as artes originais.
 - Port atualizado com o iss_pc de HayatoG até 30/11 (merge do `developer`, fadf934): correção da "cidade preta"
   (o jogo não espera mais pacotes de instalação do PS4), pausa a 60 FPS, tabela de iluminação pela memória de vídeo,
   correção do upscaler temporal em placas AMD, troféus com aviso e registro, a versão europeia reconhecida pelo
