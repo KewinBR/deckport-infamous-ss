@@ -14,6 +14,10 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), versões e
   - Conquistas e Sobre precisam de um lugar que pareça do jogo. Antes de fazer, levar a proposta à central (ideia
     inicial: Conquistas perto de onde o jogo mostra progresso e estatísticas; Sobre, com os créditos, dentro de
     Avançadas). O nome Deckport aparece só nos créditos.
+  - Caminho natural, como num jogo nativo: o jogador chega às opções pela pausa e pela tela de Opções do próprio
+    jogo, sem botão secreto nem atalho escondido (regra 14 do `ports-steamdeck.md`, dev-base c2113b2; reforço do
+    Kewin, 2026-12-03: "quero que seja intuitivo e natural como jogos nativos"). A proposta à central mostra esse
+    caminho, tela por tela.
   - Botão View: fica livre, sem atalho próprio (atalho próprio é justamente a cara de mod).
   - Primeiro passo: investigar no executável como o jogo monta as telas de Opções e desenha cada item, pra saber se
     dá pra acrescentar itens nas listas dele. Se não der sem reescrever a interface do jogo, o port desenha os itens
