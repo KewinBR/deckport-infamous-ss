@@ -25,6 +25,25 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), versões e
   - Quando entrar: reescrever a regra 8 do `CLAUDE.md` (menu do View), o README e as imagens do menu, e conferir no
     Deck por print em cada tela de Opções que receber item.
 
+### Candidato: merge do iss_pc 1.5 (HayatoG, 05/12/2026, 6eeab66)
+O port já é fork do iss_pc; o último merge foi até fadf934 (30/11). Desde então o upstream tem 41 commits. O que
+vale trazer para o Deck:
+- **Iluminação noturna com bem menos memória** (cerca de 2,6 GB de VRAM e 1,9 GB de RAM a menos, mesma imagem). No
+  Deck a memória de vídeo sai da RAM, então é o ganho mais importante (era a causa do travamento do botão Steam na
+  1.0.2 a 1.0.4).
+- **Renderização mais rápida** (trava de residência de leitura/escrita) e o fim das quedas de FPS intermitentes e da
+  RAM que crescia.
+- **Correções**: escotilha da introdução que não abria, fumaça piscando, Seattle preta depois da Space Needle.
+- **Roda de poderes e troca de karma independentes**, sem o engasgo na primeira abertura da roda.
+- **Salvar configurações preserva todas as chaves do `tlg.ini`** (as nossas, do Deck, entre elas).
+- **Shader de iluminação recriado no aparelho** a partir dos arquivos do próprio jogo (até +18% de FPS em resolução
+  alta no PC). Conferir se roda no Linux: a revisão saiu só no pacote Windows e o código tem trava por plataforma.
+Já temos: troféus com aviso, trackpads do Deck, a versão europeia e o cache de pipelines ligado (o que o tlg_pc, do
+mesmo autor, faz sozinho). Não entra: o launcher Qt (o Deck usa o nosso instalador e o iniciador), DLSS e a arte de
+botões de teclado e Xbox. Riscos abertos no upstream: travamento ao trocar de karma (#955) e engasgo que piora depois
+de 10 a 20 minutos (#929); testar os dois no Deck antes de lançar. O inFAMOUS First Light entrou no iss_pc e pode virar
+um port Deckport próprio (decisão da central).
+
 ## [1.1.0] - 2026-12-02
 
 ### Adicionado
