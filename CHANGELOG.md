@@ -44,6 +44,13 @@ botões de teclado e Xbox. Riscos abertos no upstream: travamento ao trocar de k
 de 10 a 20 minutos (#929); testar os dois no Deck antes de lançar. O inFAMOUS First Light entrou no iss_pc e pode virar
 um port Deckport próprio (decisão da central).
 
+### Na próxima versão: congelar no menu Steam do modelo
+- Trocar `deck/congelar-no-menu-steam.py` pela cópia do modelo (`steam-deck/scripts`, commits 2cdaef8 e ad44eb5,
+  achados no SotC). Ela fica armada por processo, então o jogo reiniciado não é mais congelado antes de desenhar
+  (tela preta). Também lê o spy direto do descritor, porque uma rajada de avisos atrasava o laço e ele deixava de
+  armar na abertura e de congelar no menu. E sai limpo por SIGTERM e SIGHUP.
+- Testar uma vez no Deck: botão Steam, menu rápido e reinício do jogo.
+
 ## [1.1.0] - 2026-12-02
 
 ### Adicionado
